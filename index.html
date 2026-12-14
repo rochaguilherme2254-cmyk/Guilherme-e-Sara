@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff6f7">
+  <meta name="description" content="Guilherme & Sara — Nossa História">
+  <title>Guilherme & Sara | Nossa História</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio">G <span>♥</span> S</a>
+    <nav>
+      <a href="#historia">Nossa história</a>
+      <a href="#galeria">Galeria</a> 
+      <a href="#carta">Carta</a>
+    </nav>
+    <button class="music-button" id="musicToggle" type="button" aria-label="Tocar música">♫ <span>Música</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="eyebrow"><span></span> uma história escrita com amor <span></span></div>
+      <h1>Guilherme <em>&</em> Sara</h1>
+      <p class="hero-subtitle">Nossa história, nossos momentos e tudo aquilo que ainda vamos viver.</p>
+      <a class="primary-button" href="#historia">Ver nossa história <span>↓</span></a>
+      <div class="hero-photo-wrap">
+        <div class="photo-frame hero-photo">
+          <img id="heroImage" src="assets/foto-principal.jpg" alt="Foto de Guilherme e Sara" onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')">
+          <div class="placeholder-copy"><span>G & S</span><small>adicione aqui nossa foto</small></div>
+        </div>
+        <span class="floating-heart heart-a">♥</span><span class="floating-heart heart-b">♡</span>
+        <span class="photo-note">meu lugar favorito é ao seu lado</span>
+      </div>
+    </section>
+
+    <section class="counter-section section" id="historia">
+      <div class="section-kicker">DESDE 20 DE ABRIL DE 2025</div>
+      <h2>O nosso para sempre<br><em>começou aqui.</em></h2>
+      <p class="section-intro">E desde então, cada dia ganhou um motivo a mais para ser especial.</p>
+      <div class="counter" aria-label="Tempo juntos">
+        <div><strong id="days">0</strong><span>dias</span></div>
+        <i>:</i><div><strong id="hours">00</strong><span>horas</span></div>
+        <i>:</i><div><strong id="minutes">00</strong><span>minutos</span></div>
+        <i>:</i><div><strong id="seconds">00</strong><span>segundos</span></div>
+      </div>
+      <p class="counter-caption">contando cada segundo ao seu lado <span>♥</span></p>
+    </section>
+
+    <section class="section story-section">
+      <div class="section-kicker">CAPÍTULO POR CAPÍTULO</div>
+      <h2>Uma história que é <em>só nossa</em></h2>
+      <div class="timeline">
+        <article class="timeline-item"><div class="timeline-dot">♥</div><div class="timeline-card"><span>O começo</span><h3>Quando tudo começou</h3><p>Algumas pessoas chegam de mansinho e transformam tudo. A nossa história começou a ganhar forma em 20 de abril de 2025.</p></div></article>
+        <article class="timeline-item"><div class="timeline-dot">♡</div><div class="timeline-card"><span>O caminho</span><h3>Cada momento importa</h3><p>As conversas, os sorrisos, os detalhes e até as pequenas coisas do dia a dia foram construindo algo muito especial.</p></div></article>
+        <article class="timeline-item"><div class="timeline-dot">∞</div><div class="timeline-card"><span>Daqui pra frente</span><h3>Ainda temos muito para viver</h3><p>Que venham novos lugares, novas lembranças e muitos capítulos. O melhor da nossa história ainda está sendo escrito.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="galeria">
+      <div class="section-kicker">PEQUENOS INSTANTES, GRANDES LEMBRANÇAS</div>
+      <h2>Nossos <em>momentos</em></h2>
+      <p class="section-intro">Cada foto guarda um pedacinho da nossa história.</p>
+      <div class="gallery-grid">
+        <figure class="gallery-card tall"><img src="assets/galeria-1.jpg" alt="Lembrança do casal" onerror="this.style.display='none';this.parentElement.classList.add('empty-photo')"><figcaption>um momento nosso ♡</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/galeria-2.jpg" alt="Lembrança do casal" onerror="this.style.display='none';this.parentElement.classList.add('empty-photo')"><figcaption>do seu lado</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/galeria-3.jpg" alt="Lembrança do casal" onerror="this.style.display='none';this.parentElement.classList.add('empty-photo')"><figcaption>meu sorriso favorito</figcaption></figure>
+        <figure class="gallery-card wide"><img src="assets/galeria-4.jpg" alt="Lembrança do casal" onerror="this.style.display='none';this.parentElement.classList.add('empty-photo')"><figcaption>para guardar pra sempre</figcaption></figure>
+      </div>
+      <p class="gallery-hint">Para colocar suas fotos, substitua os arquivos na pasta <code>assets</code> mantendo os nomes indicados.</p>
+    </section>
+
+    <section class="letter-section section" id="carta">
+      <div class="letter-card">
+        <div class="letter-flower">✿</div>
+        <div class="section-kicker">UM PEDACINHO DO MEU CORAÇÃO</div>
+        <h2>Uma carta para <em>você</em></h2>
+        <div class="letter-body">
+          <p>Meu amor,</p>
+          <p>Se existe uma coisa que eu quero que você nunca esqueça, é o quanto você é especial para mim. Ter você na minha vida faz os dias ficarem mais leves e os momentos simples se tornarem lembranças que eu quero guardar.</p>
+          <p>Obrigado por cada sorriso, cada conversa, cada carinho e por fazer parte da minha história. Eu quero continuar escolhendo você, cuidando de nós e construindo, um dia de cada vez, tudo aquilo que ainda sonhamos viver.</p>
+          <p>Que a nossa história continue sendo cheia de amor, companheirismo e motivos para sorrir.</p>
+          <p class="signature">Com todo meu amor, <strong>Guilherme. ♥</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section">
+      <div class="closing-heart">♥</div>
+      <h2>Você é minha<br><em>parte favorita.</em></h2>
+      <p>Guilherme & Sara · Nossa História</p>
+      <span>feito com amor, para nós dois</span>
+    </section>
+  </main>
+
+  <footer><span>G <b>♥</b> S</span><a href="admin.html">área administrativa</a></footer>
+  <audio id="backgroundMusic" src="assets/musica.mp3" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>

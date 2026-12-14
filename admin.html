@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Guilherme & Sara</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .admin-wrap {
+      min-height: 100vh;
+      padding: 35px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .admin-card {
+      width: min(850px, 100%);
+      background: white;
+      padding: 30px;
+      border: 1px solid #f0dfe2;
+      box-shadow: 0 18px 55px #9e667015;
+      border-radius: 16px;
+    }
+
+    .admin-card h1 {
+      font: 600 32px var(--serif);
+      margin: 12px 0;
+    }
+
+    .admin-card h2 {
+      font: 600 23px var(--serif);
+      margin-bottom: 18px;
+    }
+
+    .admin-card p {
+      color: #927b80;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .admin-card label {
+      display: block;
+      margin: 13px 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #765b62;
+    }
+
+    .admin-card input,
+    .admin-card textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ead9dd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font: 14px var(--sans);
+      box-sizing: border-box;
+      background: #fffdfd;
+    }
+
+    .admin-card textarea {
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .admin-card button {
+      border: 0;
+      background: #c77f8d;
+      color: white;
+      padding: 12px 19px;
+      border-radius: 30px;
+      cursor: pointer;
+      font: 600 13px var(--sans);
+      margin: 5px 5px 5px 0;
+    }
+
+    .admin-card button:hover {
+      opacity: .85;
+    }
+
+    .admin-card button.secondary {
+      background: #f4e8eb;
+      color: #8e5e69;
+    }
+
+    .admin-card button.danger {
+      background: #b84e5e;
+    }
+
+    .admin-note {
+      font-size: 11px !important;
+    }
+
+    .admin-section {
+      border-top: 1px solid #f0e2e5;
+      padding-top: 25px;
+      margin-top: 28px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 25px 0;
+    }
+
+    .admin-tabs button {
+      margin: 0;
+    }
+
+    .admin-tabs button.active {
+      background: #8e5362;
+    }
+
+    .admin-content[hidden],
+    #panel[hidden] {
+      display: none !important;
+    }
+
+    .photo-admin-card {
+      border: 1px solid #f0dfe2;
+      border-radius: 12px;
+      padding: 13px;
+      margin: 14px 0;
+      background: #fffafb;
+    }
+
+    .photo-admin-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f5e9ec;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .photo-admin-card input[type="file"] {
+      font-size: 12px;
+    }
+
+    .photo-admin-card .photo-title {
+      font-weight: 600;
+      color: #8e5362;
+      font-size: 14px;
+    }
+
+    .photo-grid-admin {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .admin-message {
+      padding: 12px;
+      background: #fff3f5;
+      color: #925b68;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media(max-width: 500px) {
+      .admin-card { padding: 21px 16px; }
+      .admin-card h1 { font-size: 26px; }
+      .date-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-wrap">
+    <div class="admin-card">
+
+      <div class="section-kicker">G & S · ÁREA ADMINISTRATIVA</div>
+      <h1>Bem-vindo de volta.</h1>
+      <p>Gerencie as lembranças e os detalhes da nossa história.</p>
+
+      <div id="loginArea">
+        <label for="password">Senha administrativa</label>
+        <input id="password" type="password" placeholder="Digite sua senha">
+        <button id="login" type="button">Entrar</button>
+      </div>
+
+      <p id="status" role="status"></p>
+
+      <div id="panel" hidden>
+
+        <div class="admin-tabs">
+          <button type="button" class="active" data-tab="letter">Carta</button>
+          <button type="button" data-tab="photos">Fotos</button>
+          <button type="button" data-tab="counter">Contador</button>
+        </div>
+
+        <!-- CARTA -->
+        <section class="admin-content" id="tab-letter">
+          <h2> Nossa carta ❤️</h2>
+          <p>Edite o texto que aparece na carta do site.</p>
+
+          <label for="letterText">Mensagem completa</label>
+          <textarea id="letterText" rows="12"></textarea>
+
+          <button type="button" id="saveLetter">Salvar carta</button>
+        </section>
+
+        <!-- FOTOS -->
+        <section class="admin-content" id="tab-photos" hidden>
+          <h2>Nossas fotografias 📸</h2>
+          <p>Troque as imagens, altere as legendas ou adicione novas lembranças.</p>
+
+          <div class="admin-section">
+            <h3>Foto principal</h3>
+            <div id="heroPreview"></div>
+            <label for="heroFile">Escolher nova foto principal</label>
+            <input type="file" id="heroFile" accept="image/*">
+          </div>
+
+          <div class="admin-section">
+            <h3>Galeria</h3>
+            <div id="galleryAdmin" class="photo-grid-admin"></div>
+          </div>
+
+          <div class="admin-section">
+            <h3>Adicionar nova lembrança</h3>
+            <label for="newPhoto">Escolher foto</label>
+            <input type="file" id="newPhoto" accept="image/*">
+
+            <label for="newCaption">Legenda da foto</label>
+            <input type="text" id="newCaption" placeholder="Ex.: Meu momento favorito ❤️">
+
+            <button type="button" id="addPhoto">Adicionar foto</button>
+          </div>
+        </section>
+
+        <!-- CONTADOR -->
+        <section class="admin-content" id="tab-counter" hidden>
+          <h2>Nosso tempo juntos ❤️</h2>
+          <p>Altere a data e o horário de início do relacionamento.</p>
+
+          <label for="startDate">Data de início</label>
+          <input type="date" id="startDate">
+
+          <label for="startTime">Horário de início</label>
+          <input type="time" id="startTime" value="00:00">
+
+          <button type="button" id="saveCounter">Salvar contador</button>
+        </section>
+
+        <div class="admin-section">
+          <p class="admin-note">
+            As alterações são armazenadas neste navegador e neste dispositivo.
+            Faça backup das suas fotos originais.
+          </p>
+          <button type="button" class="secondary" id="logout">Sair do painel</button>
+        </div>
+
+      </div>
+
+      <p class="admin-note">
+        <a href="index.html">← Voltar ao site</a>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
